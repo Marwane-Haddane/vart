@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VART Master Firmware v3.0 - 100% Verified Conflict-Free
+   VART - Arduino ide code to upload 
    Hardware Target: LilyGo T-A7670E R2 (ESP32-WROVER-E)
    ========================================================================== */
 
@@ -10,22 +10,26 @@
 #include <LiquidCrystal_I2C.h>
 
 // --------------------------------------------------------------------------
-//  FIXED HARDWARE ASSIGNMENTS (ZERO OVERLAPS)
+//  FIXED HARDWARE ASSIGNMENTS as in the readme
 // --------------------------------------------------------------------------
-// Native I2C Bus: SDA = GPIO 21, SCL = GPIO 22
+
+// LCD Native I2C Bus: SDA = GPIO 21, SCL = GPIO 22
 LiquidCrystal_I2C lcd(0x27, 16, 2);   
 
-#define DHTPIN        18            // Completely isolated data line
+// dht 11 pins
+#define DHTPIN        18            
 #define DHTTYPE       DHT11          
-#define LDR_PIN       35            // Isolated Input-Only line
 
-// Remapped RGB lines to completely free, non-sharing output channels
+// ldr pins
+#define LDR_PIN       35            
+
+// RGB pins
 #define RGB_RED_PIN   19
 #define RGB_GREEN_PIN 23
-#define RGB_BLUE_PIN  12            // Safe pull-down strapping pin
+#define RGB_BLUE_PIN  12            
 
 // --------------------------------------------------------------------------
-//  KEYPAD CONFIGURATION (YOUR EXACT WORKING MATRIX)
+//  KEYPAD CONFIGURATION as in the readme
 // --------------------------------------------------------------------------
 const byte ROWS = 4;
 const byte COLS = 4;
@@ -36,6 +40,7 @@ char keys[ROWS][COLS] = {
   {'A','B','C','D'}
 };
 
+// do something like this to map color with pin number to easly wire keypad ( the gold advice by me hahaha )
 byte rowPins[ROWS] = {15, 14, 13, 2};  // Orange, Red, Maroon, Black
 byte colPins[COLS] = {5, 0, 33, 32};   // Green, Blue, Purple, Grey
 
@@ -45,7 +50,10 @@ DHT dht(DHTPIN, DHTTYPE);
 // --------------------------------------------------------------------------
 //  GLOBAL CODES & TELEMETRY VARIABLES
 // --------------------------------------------------------------------------
+
+// code of the keypad u can change it ofc 
 const String secretCode = "1234";
+
 String inputBuffer = "";
 bool isLocked = true;
 
@@ -278,7 +286,7 @@ void loop() {
 
   char key = keypad.getKey();
   if (key) {
-    // Structural Optimization: Use brief Blue RGB pulse as a key-press blip
+    // just in UX side to let user notice that the button clicked function well
     setRGB(0, 0, 150); delay(20); setRGB(0, 0, 0);
 
     if (key == '#') {              
